@@ -1,6 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 class ApiConstants {
-  // Use 10.0.2.2 for Android Emulator, 127.0.0.1/localhost for iOS simulator, or your local machine IP
-  static const String baseUrl = 'http://10.0.2.2:8000/api/v1';
+  // Use localhost on web, 10.0.2.2 for Android Emulator
+  static const String baseUrl = kIsWeb
+      ? 'http://127.0.0.1:8000/api/v1'
+      : 'http://10.0.2.2:8000/api/v1';
 
   // Alternative for iOS simulator or local network
   static const String localBaseUrl = 'http://localhost:8000/api/v1';

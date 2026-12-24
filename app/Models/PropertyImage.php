@@ -28,6 +28,8 @@ class PropertyImage extends Model
         'sort_order' => 'integer',
     ];
 
+    protected $appends = ['url'];
+
     public function property()
     {
         return $this->belongsTo(Property::class);
@@ -37,6 +39,9 @@ class PropertyImage extends Model
     {
         if (Str::startsWith($this->image_path, ['http://', 'https://'])) {
             return $this->image_path;
+        }
+        if (Str::startsWith($this->image_path, 'images/')) {
+            return asset($this->image_path);
         }
         return asset('storage/' . $this->image_path);
     }

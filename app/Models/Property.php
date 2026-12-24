@@ -57,6 +57,8 @@ class Property extends Model
         'ai_completeness_score' => 'integer',
     ];
 
+    protected $appends = ['primary_image_url'];
+
     protected static function boot()
     {
         parent::boot();
@@ -127,9 +129,13 @@ class Property extends Model
     {
         $primary = $this->images->firstWhere('is_primary', true) ?? $this->images->first();
         if ($primary && $primary->image_path) {
-            return Str::startsWith($primary->image_path, ['http://', 'https://'])
-                ? $primary->image_path
-                : asset('storage/' . $primary->image_path);
+            if (Str::startsWith($primary->image_path, ['http://', 'https://'])) {
+                return $primary->image_path;
+            }
+            if (Str::startsWith($primary->image_path, 'images/')) {
+                return asset($primary->image_path);
+            }
+            return asset('storage/' . $primary->image_path);
         }
         return 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80';
     }

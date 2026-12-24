@@ -413,6 +413,99 @@ class DatabaseSeeder extends Seeder
                     ['url' => 'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1200&q=80', 'is_primary' => true, 'caption' => 'Quiet, clean room with double bed and natural ventilation'],
                 ],
             ],
+            [
+                'landlord_id' => $landlord2->id,
+                'title' => 'បន្ទប់ជួល $70 (មិនត្រូវការលុយកក់) - ជិតវត្តស្វាយ, សៀមរាប',
+                'slug' => 'room-70-no-deposit-near-wat-svay-siem-reap',
+                'description' => "បន្ទប់ជួលតម្លៃ 70$/ខែ (មិនត្រូវការលុយកក់ / No Deposit) ក្រុងសៀមរាប (ជិតវត្តស្វាយ)។\n"
+                    . "• បន្ទប់គ្រែ 3 (Built-in bed with mattress, AC & ceiling fan)\n"
+                    . "• មានកន្លែងដាំបាយ (Cooking area / kitchenette available)\n"
+                    . "• ជាន់ទី 2 (2nd Floor) — មានបង្អួចធំ ពន្លឺធម្មជាតិល្អ និងខ្យល់អាកាសបរិសុទ្ធ\n"
+                    . "• ភ្លើង 1 គីឡូ 950៛ (~$0.23/kWh)\n"
+                    . "• Free WiFi & សំរាម (Free trash collection)\n"
+                    . "• បំពាក់ម៉ាស៊ីនត្រជាក់ កង្ហារពិដាន ទូដាក់ខោអាវ ទូទឹកកកតូច តុ និងកៅអី និងបន្ទប់ទឹកផ្ទាល់ខ្លួន\n"
+                    . "• ចេញចូល ២៤ ម៉ោង (24/7 access)\n"
+                    . "• ទំនាក់ទំនង / Call: 092 554 257",
+                'property_type' => 'room',
+                'price_per_month' => 70.00,
+                'deposit_amount' => 0.00,
+                'bedrooms' => 1,
+                'bathrooms' => 1,
+                'size_sqm' => 24.00,
+                'floor_number' => 2,
+                'city' => 'Siem Reap',
+                'khan_district' => 'Svay Dangkum',
+                'sangkat_commune' => 'Svay Dangkum',
+                'street_address' => 'Near Wat Svay (ជិតវត្តស្វាយ), Krong Siem Reap',
+                'latitude' => 13.3478,
+                'longitude' => 103.8548,
+                'electricity_cost_per_kwh' => 0.23,
+                'water_cost_per_m3' => 0.25,
+                'wifi_included' => true,
+                'parking_available' => true,
+                'pet_friendly' => false,
+                'furnished_status' => 'fully_furnished',
+                'status' => 'available',
+                'is_featured' => true,
+                'views_count' => 120,
+                'ai_completeness_score' => 97,
+                'ai_summary' => "Real $70/month room near Wat Svay, Siem Reap with NO deposit required. Includes AC, ceiling fan, mini fridge, built-in wardrobe, cooking area, free Wi-Fi & trash, 24/7 access. Electricity 950 KHR/kWh. Contact: 092 554 257.",
+                'amenities' => ['air-conditioning', 'high-speed-wifi', 'private-bathroom', 'ceiling-fan', 'wardrobe', 'refrigerator', 'kitchen-equipped', 'motorbike-parking'],
+                'images' => [
+                    ['url' => 'images/rooms/wat-svay-room-70/room-1.jpg', 'is_primary' => true, 'caption' => 'Main room view with built-in bed, AC, ceiling fan, large window, and table'],
+                    ['url' => 'images/rooms/wat-svay-room-70/room-2.jpg', 'is_primary' => false, 'caption' => 'Wide interior view showing concrete shelf, mini fridge, and natural light'],
+                    ['url' => 'images/rooms/wat-svay-room-70/room-3.jpg', 'is_primary' => false, 'caption' => 'Built-in black louvered wardrobe and concrete storage shelf'],
+                    ['url' => 'images/rooms/wat-svay-room-70/room-4.jpg', 'is_primary' => false, 'caption' => 'Private en-suite bathroom entrance and main room door'],
+                    ['url' => 'images/rooms/wat-svay-room-70/room-5.jpg', 'is_primary' => false, 'caption' => 'Bed area next to large window overlooking trees, with AC and fan'],
+                ],
+            ],
+            [
+                'landlord_id' => $landlord2->id,
+                'title' => 'បន្ទប់ជួល $75 (4m × 8m, មិនត្រូវការលុយកក់) - ជិតពេទ្យគន្ធបុប្ផា, សៀមរាប',
+                'slug' => 'room-75-4x8m-no-deposit-near-kantha-bopha-siem-reap',
+                'description' => "បន្ទប់ជួលតម្លៃ 75$/ខែ (មិនត្រូវការលុយកក់ / No Deposit) ក្រុងសៀមរាប (ជិតពេទ្យគន្ធបុប្ផា / Near Kantha Bopha Hospital)។\n"
+                    . "• ទំហំបន្ទប់ 4m × 8m (32 m² ធំទូលាយ)\n"
+                    . "• បន្ទប់កង្ហារ + ម៉ាស៊ីនត្រជាក់ (Fan + Air Conditioning)\n"
+                    . "• ផ្ទះបាយមានទ្វារបិទដាច់ដោយឡែក (Separate closed kitchen with door)\n"
+                    . "• ទូទឹកកក (Refrigerator included)\n"
+                    . "• Free WiFi\n"
+                    . "• ចំណតឡានធំទូលាយ (Spacious car & motorbike parking)\n"
+                    . "• ទឹកស្អាតរដ្ឋ (Clean state water supply)\n"
+                    . "• ភ្លើង 1 kWh = 950 រៀល (~$0.23/kWh)\n"
+                    . "• ចេញចូល ២៤ ម៉ោង (24/7 access)",
+                'property_type' => 'room',
+                'price_per_month' => 75.00,
+                'deposit_amount' => 0.00,
+                'bedrooms' => 1,
+                'bathrooms' => 1,
+                'size_sqm' => 32.00,
+                'floor_number' => 1,
+                'city' => 'Siem Reap',
+                'khan_district' => 'Slor Kram',
+                'sangkat_commune' => 'Slor Kram',
+                'street_address' => 'Near Kantha Bopha Hospital (ជិតពេទ្យគន្ធបុប្ផា), Krong Siem Reap',
+                'latitude' => 13.3688,
+                'longitude' => 103.8588,
+                'electricity_cost_per_kwh' => 0.23,
+                'water_cost_per_m3' => 0.25,
+                'wifi_included' => true,
+                'parking_available' => true,
+                'pet_friendly' => false,
+                'furnished_status' => 'fully_furnished',
+                'status' => 'available',
+                'is_featured' => true,
+                'views_count' => 85,
+                'ai_completeness_score' => 96,
+                'ai_summary' => "Spacious 4m×8m (32m²) ground-floor room near Kantha Bopha Hospital, Siem Reap at $75/month with NO deposit. Includes AC, fan, fridge, separate closed kitchen, free Wi-Fi, state water, 24/7 access, and spacious car parking. Electricity 950 KHR/kWh.",
+                'amenities' => ['air-conditioning', 'high-speed-wifi', 'private-bathroom', 'ceiling-fan', 'study-desk', 'refrigerator', 'kitchen-equipped', 'motorbike-parking'],
+                'images' => [
+                    ['url' => 'images/rooms/kantha-bopha-room-75/room-1.png', 'is_primary' => true, 'caption' => 'Spacious 4m × 8m tiled room with AC, wooden desk & chairs, clothes rack, and closed kitchen doorway'],
+                    ['url' => 'images/rooms/kantha-bopha-room-75/room-2.jpg', 'is_primary' => false, 'caption' => 'Front entrance view with mattress, wall fan, wooden desk, and bright window'],
+                    ['url' => 'images/rooms/kantha-bopha-room-75/room-3.jpg', 'is_primary' => false, 'caption' => 'Spacious paved courtyard with covered car parking'],
+                    ['url' => 'images/rooms/kantha-bopha-room-75/room-4.jpg', 'is_primary' => false, 'caption' => 'Separate closed kitchen with refrigerator and counter'],
+                    ['url' => 'images/rooms/kantha-bopha-room-75/room-5.jpg', 'is_primary' => false, 'caption' => 'Private tiled bathroom with shower and Western toilet'],
+                ],
+            ],
         ];
 
         foreach ($propertiesData as $pData) {
