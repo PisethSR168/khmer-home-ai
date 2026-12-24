@@ -15,7 +15,7 @@ void main() async {
 }
 
 class KhmerHomeApp extends StatelessWidget {
-  const KhmerHomeApp({Key? key}) : super(key: key);
+  const KhmerHomeApp({super.key});
 
   @override
   Widget build(BuildContext context) {

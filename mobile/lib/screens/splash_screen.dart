@@ -78,7 +78,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 4),
             const Text(
-              'បន្ទប់ជួល សៀមរាប • $30-$100/mo',
+              'បន្ទប់ជួល សៀមរាប • 30-100/mo',
               style: TextStyle(
                 color: Colors.white70,
                 fontSize: 13,

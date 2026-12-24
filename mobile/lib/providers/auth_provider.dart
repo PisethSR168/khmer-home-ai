@@ -16,7 +16,6 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> checkCurrentUser() async {
     _isLoading = true;
-    notifyListeners();
 
     try {
       _user = await _authService.getCurrentUser();
@@ -31,7 +30,6 @@ class AuthProvider extends ChangeNotifier {
   Future<bool> login(String email, String password) async {
     _isLoading = true;
     _errorMessage = null;
-    notifyListeners();
 
     try {
       _user = await _authService.login(email, password);
@@ -56,7 +54,6 @@ class AuthProvider extends ChangeNotifier {
   }) async {
     _isLoading = true;
     _errorMessage = null;
-    notifyListeners();
 
     try {
       _user = await _authService.register(

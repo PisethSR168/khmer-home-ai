@@ -57,7 +57,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  'បន្ទប់ជួល សៀមរាប • $30-$100',
+                  'បន្ទប់ជួល សៀមរាប • 30-100',
                   style: TextStyle(fontSize: 10, color: AppColors.textMuted),
                 ),
               ],
@@ -86,7 +86,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.auto_awesome, color: AppColors.primary, size: 20),
+                  const Icon(Icons.auto_awesome,
+                      color: AppColors.primary, size: 20),
                   const SizedBox(width: 10),
                   Expanded(
                     child: TextField(
@@ -96,15 +97,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
                         propertyProvider.fetchProperties(search: val.trim());
                       },
                       decoration: const InputDecoration(
-                        hintText: 'Search: e.g. Budget room in Wat Bo under \$50...',
-                        hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                        hintText:
+                            'Search: e.g. Budget room in Wat Bo under \$50...',
+                        hintStyle:
+                            TextStyle(color: AppColors.textMuted, fontSize: 13),
                         border: InputBorder.none,
                       ),
                     ),
                   ),
                   if (_searchCtrl.text.isNotEmpty)
                     IconButton(
-                      icon: const Icon(Icons.clear, size: 18, color: AppColors.textMuted),
+                      icon: const Icon(Icons.clear,
+                          size: 18, color: AppColors.textMuted),
                       onPressed: () {
                         _searchCtrl.clear();
                         propertyProvider.fetchProperties();
@@ -134,17 +138,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       labelStyle: TextStyle(
                         color: isSelected ? Colors.white : AppColors.textDark,
                         fontSize: 12,
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                        fontWeight:
+                            isSelected ? FontWeight.bold : FontWeight.normal,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: isSelected ? AppColors.primary : AppColors.border,
+                          color:
+                              isSelected ? AppColors.primary : AppColors.border,
                         ),
                       ),
                       onSelected: (val) {
                         setState(() => _selectedDistrict = dist);
-                        propertyProvider.selectedDistrict = dist == 'All' ? null : dist;
+                        propertyProvider.selectedDistrict =
+                            dist == 'All' ? null : dist;
                         propertyProvider.fetchProperties();
                       },
                     ),
@@ -168,8 +175,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 ),
                 TextButton.icon(
                   onPressed: () => _showFilterSheet(context, propertyProvider),
-                  icon: const Icon(Icons.tune, size: 16, color: AppColors.primary),
-                  label: const Text('Filters', style: TextStyle(color: AppColors.primary, fontSize: 12)),
+                  icon: const Icon(Icons.tune,
+                      size: 16, color: AppColors.primary),
+                  label: const Text('Filters',
+                      style: TextStyle(color: AppColors.primary, fontSize: 12)),
                 ),
               ],
             ),
@@ -189,16 +198,20 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 alignment: Alignment.center,
                 child: const Column(
                   children: [
-                    Icon(Icons.search_off, size: 48, color: AppColors.textMuted),
+                    Icon(Icons.search_off,
+                        size: 48, color: AppColors.textMuted),
                     SizedBox(height: 12),
                     Text(
                       'No matching rooms found',
-                      style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textDark),
+                      style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textDark),
                     ),
                     SizedBox(height: 4),
                     Text(
                       'Try adjusting your district or price filters.',
-                      style: TextStyle(color: AppColors.textMuted, fontSize: 12),
+                      style:
+                          TextStyle(color: AppColors.textMuted, fontSize: 12),
                     ),
                   ],
                 ),
@@ -237,7 +250,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     children: [
                       const Text(
                         'Filter Accommodations',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       TextButton(
                         onPressed: () {
@@ -249,11 +263,14 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ],
                   ),
                   const SizedBox(height: 16),
-                  const Text('Property Type', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
+                  const Text('Property Type',
+                      style:
+                          TextStyle(fontWeight: FontWeight.bold, fontSize: 12)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
-                    children: ['room', 'studio', 'apartment', 'condo'].map((type) {
+                    children:
+                        ['room', 'studio', 'apartment', 'condo'].map((type) {
                       final isSel = provider.selectedPropertyType == type;
                       return ChoiceChip(
                         label: Text(type.toUpperCase()),

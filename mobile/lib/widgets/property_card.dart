@@ -45,7 +45,8 @@ class PropertyCard extends StatelessWidget {
             Stack(
               children: [
                 ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(20)),
                   child: AspectRatio(
                     aspectRatio: 16 / 10,
                     child: Image.network(
@@ -53,7 +54,8 @@ class PropertyCard extends StatelessWidget {
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Container(
                         color: Colors.grey.shade200,
-                        child: const Icon(Icons.broken_image, color: Colors.grey),
+                        child:
+                            const Icon(Icons.broken_image, color: Colors.grey),
                       ),
                     ),
                   ),
@@ -64,7 +66,8 @@ class PropertyCard extends StatelessWidget {
                   top: 12,
                   left: 12,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.black.withOpacity(0.7),
                       borderRadius: BorderRadius.circular(30),
@@ -93,9 +96,13 @@ class PropertyCard extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
-                        property.isFavorited ? Icons.favorite : Icons.favorite_border,
+                        property.isFavorited
+                            ? Icons.favorite
+                            : Icons.favorite_border,
                         size: 18,
-                        color: property.isFavorited ? AppColors.accentRose : AppColors.textDark,
+                        color: property.isFavorited
+                            ? AppColors.accentRose
+                            : AppColors.textDark,
                       ),
                     ),
                   ),
@@ -106,7 +113,8 @@ class PropertyCard extends StatelessWidget {
                   bottom: 12,
                   left: 12,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
                       color: Colors.white.withOpacity(0.95),
                       borderRadius: BorderRadius.circular(12),
@@ -115,7 +123,8 @@ class PropertyCard extends StatelessWidget {
                       text: TextSpan(
                         children: [
                           TextSpan(
-                            text: '\$${property.pricePerMonth.toStringAsFixed(0)}',
+                            text:
+                                '\$${property.pricePerMonth.toStringAsFixed(0)}',
                             style: const TextStyle(
                               color: AppColors.textDark,
                               fontWeight: FontWeight.w900,
@@ -141,7 +150,8 @@ class PropertyCard extends StatelessWidget {
                   bottom: 12,
                   right: 12,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: AppColors.primary.withOpacity(0.9),
                       borderRadius: BorderRadius.circular(8),
@@ -149,7 +159,8 @@ class PropertyCard extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.auto_awesome, size: 12, color: Colors.white),
+                        const Icon(Icons.auto_awesome,
+                            size: 12, color: Colors.white),
                         const SizedBox(width: 4),
                         Text(
                           '${property.aiCompletenessScore}%',
@@ -174,7 +185,8 @@ class PropertyCard extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.location_on_outlined, size: 14, color: AppColors.primary),
+                      const Icon(Icons.location_on_outlined,
+                          size: 14, color: AppColors.primary),
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
@@ -185,7 +197,7 @@ class PropertyCard extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                           maxLines: 1,
-                          overflow: TextSpan(text: '').overflow,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                     ],
@@ -209,9 +221,12 @@ class PropertyCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _buildSpecIcon(Icons.bed_outlined, '${property.bedrooms} Bed'),
-                      _buildSpecIcon(Icons.bathtub_outlined, '${property.bathrooms} Bath'),
-                      _buildSpecIcon(Icons.flash_on_outlined, '\$${property.electricityCostPerKwh ?? 0.25}/kWh'),
+                      _buildSpecIcon(
+                          Icons.bed_outlined, '${property.bedrooms} Bed'),
+                      _buildSpecIcon(
+                          Icons.bathtub_outlined, '${property.bathrooms} Bath'),
+                      _buildSpecIcon(Icons.flash_on_outlined,
+                          '\$${property.electricityCostPerKwh ?? 0.25}/kWh'),
                     ],
                   ),
                 ],
