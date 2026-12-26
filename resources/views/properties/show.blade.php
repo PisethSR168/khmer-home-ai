@@ -7,9 +7,9 @@
     <!-- Breadcrumb & Top Bar -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-slate-200 gap-4">
         <nav class="flex items-center gap-2 text-xs text-slate-500">
-            <a href="{{ route('home') }}" class="hover:text-emerald-600">Home</a>
+            <a href="{{ route('home') }}" class="hover:text-emerald-600">{{ __('messages.nav_home') }}</a>
             <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i>
-            <a href="{{ route('properties.index') }}" class="hover:text-emerald-600">Rentals</a>
+            <a href="{{ route('properties.index') }}" class="hover:text-emerald-600">{{ __('messages.breadcrumb_rentals') }}</a>
             <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-300"></i>
             <span class="text-slate-800 font-medium truncate">{{ $property->khan_district }}</span>
         </nav>
@@ -20,14 +20,14 @@
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:text-rose-600 hover:border-rose-200 transition">
                         <i data-lucide="heart" class="w-4 h-4 {{ $property->isFavoritedBy(auth()->user()) ? 'text-rose-500 fill-current' : '' }}"></i>
-                        <span>{{ $property->isFavoritedBy(auth()->user()) ? 'Saved' : 'Save to Favorites' }}</span>
+                        <span>{{ $property->isFavoritedBy(auth()->user()) ? __('messages.saved') : __('messages.save_favorite') }}</span>
                     </button>
                 </form>
             @endauth
 
             <button @click="bookingModalOpen = true" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md shadow-emerald-500/20 transition flex items-center gap-1.5">
                 <i data-lucide="calendar" class="w-4 h-4"></i>
-                Request Viewing
+                {{ __('messages.request_viewing') }}
             </button>
         </div>
     </div>
@@ -48,7 +48,7 @@
                     </span>
 
                     <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm flex items-center gap-1">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Quality: {{ $property->ai_completeness_score }}%
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> {{ __('messages.ai_quality') }}: {{ $property->ai_completeness_score }}%
                     </span>
                 </div>
 
@@ -79,22 +79,22 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
                     <i data-lucide="bed" class="w-5 h-5 text-emerald-600 mx-auto mb-1"></i>
-                    <div class="text-xs text-slate-400 font-medium">Bedrooms</div>
-                    <div class="font-bold text-slate-800 text-sm mt-0.5">{{ $property->bedrooms }} {{ Str::plural('Bed', $property->bedrooms) }}</div>
+                    <div class="text-xs text-slate-400 font-medium">{{ __('messages.bedrooms') }}</div>
+                    <div class="font-bold text-slate-800 text-sm mt-0.5">{{ $property->bedrooms }} {{ __('messages.bed') }}</div>
                 </div>
                 <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
                     <i data-lucide="bath" class="w-5 h-5 text-emerald-600 mx-auto mb-1"></i>
-                    <div class="text-xs text-slate-400 font-medium">Bathrooms</div>
-                    <div class="font-bold text-slate-800 text-sm mt-0.5">{{ $property->bathrooms }} {{ Str::plural('Bath', $property->bathrooms) }}</div>
+                    <div class="text-xs text-slate-400 font-medium">{{ __('messages.bathrooms') }}</div>
+                    <div class="font-bold text-slate-800 text-sm mt-0.5">{{ $property->bathrooms }} {{ __('messages.bath') }}</div>
                 </div>
                 <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
                     <i data-lucide="maximize" class="w-5 h-5 text-emerald-600 mx-auto mb-1"></i>
-                    <div class="text-xs text-slate-400 font-medium">Area Size</div>
+                    <div class="text-xs text-slate-400 font-medium">{{ __('messages.area_size') }}</div>
                     <div class="font-bold text-slate-800 text-sm mt-0.5">{{ $property->size_sqm ? round($property->size_sqm) . ' m²' : 'N/A' }}</div>
                 </div>
                 <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
                     <i data-lucide="sofa" class="w-5 h-5 text-emerald-600 mx-auto mb-1"></i>
-                    <div class="text-xs text-slate-400 font-medium">Furnished</div>
+                    <div class="text-xs text-slate-400 font-medium">{{ __('messages.furnished') }}</div>
                     <div class="font-bold text-slate-800 text-sm mt-0.5">{{ ucfirst(str_replace('_', ' ', $property->furnished_status)) }}</div>
                 </div>
             </div>
@@ -103,20 +103,20 @@
             <div class="bg-emerald-50/70 border border-emerald-200 p-5 rounded-2xl">
                 <h3 class="font-bold text-emerald-900 text-sm flex items-center gap-2 mb-3">
                     <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
-                    Transparent Utility Rates (No Surprise Landlord Markups)
+                    {{ __('messages.utilities_title') }}
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
                     <div>
-                        <span class="text-slate-500 block font-medium">Electricity (EDC)</span>
+                        <span class="text-slate-500 block font-medium">{{ __('messages.electricity_edc') }}</span>
                         <strong class="text-emerald-900 text-sm">${{ $property->electricity_cost_per_kwh ?? '0.25' }} / kWh</strong>
                     </div>
                     <div>
-                        <span class="text-slate-500 block font-medium">Water (PPWSA)</span>
+                        <span class="text-slate-500 block font-medium">{{ __('messages.water_label') }}</span>
                         <strong class="text-emerald-900 text-sm">${{ $property->water_cost_per_m3 ?? '0.40' }} / m³</strong>
                     </div>
                     <div>
-                        <span class="text-slate-500 block font-medium">Wi-Fi Internet</span>
-                        <strong class="text-emerald-900 text-sm">{{ $property->wifi_included ? 'Included in Rent' : 'Available / Separate' }}</strong>
+                        <span class="text-slate-500 block font-medium">{{ __('messages.wifi_label') }}</span>
+                        <strong class="text-emerald-900 text-sm">{{ $property->wifi_included ? __('messages.wifi_included') : __('messages.wifi_separate') }}</strong>
                     </div>
                 </div>
             </div>

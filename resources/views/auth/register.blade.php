@@ -6,8 +6,8 @@
     <div class="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xl">
         <div class="text-center">
             <img src="{{ asset('images/logo.png') }}" alt="Khmer Home AI Logo" class="h-20 w-auto mx-auto object-contain">
-            <h2 class="mt-4 text-2xl font-extrabold text-slate-900">Create an Account</h2>
-            <p class="mt-1 text-xs text-slate-500">Join the AI-powered rental community in Siem Reap • Room SR</p>
+            <h2 class="mt-4 text-2xl font-extrabold text-slate-900">{{ __('messages.register_title') }}</h2>
+            <p class="mt-1 text-xs text-slate-500">{{ __('messages.register_subtitle') }}</p>
         </div>
 
         @if($errors->any())
@@ -21,7 +21,7 @@
 
             <!-- Role Selector -->
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">I am registering as:</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-2">{{ __('messages.register_as') }}</label>
                 <div class="grid grid-cols-2 gap-2">
                     <label class="cursor-pointer">
                         <input type="radio" name="role" value="renter" x-model="selectedRole" class="sr-only">

@@ -11,15 +11,15 @@
         <div class="text-center max-w-3xl mx-auto">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 shadow-sm mb-4">
                 <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600"></i>
-                Room SR • បន្ទប់ជួល សៀមរាប • AI Rental Platform
+                {{ __('messages.hero_badge') }}
             </span>
 
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Find Your Perfect <span class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">Room in Siem Reap</span>
+                {{ __('messages.hero_title_1') }} <span class="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">{{ __('messages.hero_title_2') }}</span>
             </h1>
 
             <p class="mt-4 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                Discover clean, verified rooms and studios in Wat Bo, Sala Kamreuk, Svay Dangkum, and Chreav from <strong class="text-emerald-700 font-bold">$30 to $100 / month</strong>. Genuine EDC electricity rates ($0.20/kWh), high-speed Wi-Fi, and real room photography.
+                {{ __('messages.hero_subtitle_1') }} <strong class="text-emerald-700 font-bold">{{ __('messages.hero_subtitle_price') }}</strong>{{ __('messages.hero_subtitle_2') }}
             </p>
 
             <!-- Natural Language AI Search Box -->
@@ -27,22 +27,22 @@
                 <form action="{{ route('ai.search') }}" method="GET" class="flex flex-col sm:flex-row gap-2">
                     <div class="relative flex-1">
                         <i data-lucide="sparkles" class="w-5 h-5 text-emerald-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" name="q" placeholder="Try: Clean room in Wat Bo with private bathroom under $40..."
+                        <input type="text" name="q" placeholder="{{ __('messages.hero_search_placeholder') }}"
                                class="w-full pl-11 pr-4 py-3 bg-slate-50 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                     </div>
                     <button type="submit" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm rounded-xl flex items-center justify-center gap-2 shadow-sm transition">
                         <i data-lucide="search" class="w-4 h-4"></i>
-                        <span>AI Search</span>
+                        <span>{{ __('messages.hero_search_btn') }}</span>
                     </button>
                 </form>
 
                 <!-- Siem Reap Prompt Chips -->
                 <div class="mt-3 flex items-center gap-1.5 flex-wrap text-xs text-slate-500 justify-center">
-                    <span class="font-medium">Siem Reap searches:</span>
+                    <span class="font-medium">{{ __('messages.hero_searches_label') }}</span>
                     <a href="{{ route('ai.search', ['q' => 'Clean room in Wat Bo under $40']) }}" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-full transition">Wat Bo &lt; $40</a>
-                    <a href="{{ route('ai.search', ['q' => 'Quiet worker room in Chreav $45']) }}" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-full transition">Chreav $45/mo</a>
+                    <a href="{{ route('ai.search', ['q' => 'Quiet worker room in Chreav $45']) }}" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-full transition">Chreav $45</a>
                     <a href="{{ route('ai.search', ['q' => 'Cozy room with hot shower in Svay Dangkum under $65']) }}" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-full transition">Svay Dangkum &lt; $65</a>
-                    <a href="{{ route('ai.search', ['q' => 'Air-conditioned room in Sala Kamreuk under $90']) }}" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-full transition">Sala Kamreuk Aircon &lt; $90</a>
+                    <a href="{{ route('ai.search', ['q' => 'Wat Svay no deposit $70']) }}" class="px-2.5 py-1 bg-slate-100 hover:bg-emerald-50 hover:text-emerald-700 rounded-full transition">Wat Svay $70</a>
                 </div>
             </div>
 
@@ -50,19 +50,19 @@
             <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-slate-200/80">
                 <div class="text-center">
                     <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $stats['total_listings'] }}+</div>
-                    <div class="text-xs text-slate-500 font-medium">Siem Reap Rentals</div>
+                    <div class="text-xs text-slate-500 font-medium">{{ __('messages.stat_listings') }}</div>
                 </div>
                 <div class="text-center">
                     <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">{{ $stats['verified_landlords'] }}</div>
-                    <div class="text-xs text-slate-500 font-medium">Verified Local Hosts</div>
+                    <div class="text-xs text-slate-500 font-medium">{{ __('messages.stat_landlords') }}</div>
                 </div>
                 <div class="text-center">
                     <div class="text-2xl sm:text-3xl font-extrabold text-slate-900">{{ $stats['happy_renters'] }}+</div>
-                    <div class="text-xs text-slate-500 font-medium">Viewings in Siem Reap</div>
+                    <div class="text-xs text-slate-500 font-medium">{{ __('messages.stat_viewings') }}</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">${{ $stats['avg_price'] }}/mo</div>
-                    <div class="text-xs text-slate-500 font-medium">Average Monthly Rent</div>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600">${{ $stats['avg_price'] }}{{ __('messages.per_mo') }}</div>
+                    <div class="text-xs text-slate-500 font-medium">{{ __('messages.stat_avg_price') }}</div>
                 </div>
             </div>
         </div>
@@ -75,13 +75,13 @@
         <div>
             <div class="flex items-center gap-2 text-emerald-600 text-xs font-bold uppercase tracking-wider">
                 <i data-lucide="award" class="w-4 h-4"></i>
-                Hand-Picked in Siem Reap
+                {{ __('messages.featured_kicker') }}
             </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Featured Rooms & Studios ($30 – $100 / mo)</h2>
-            <p class="text-slate-500 text-sm mt-1">Verified real room photos, low EDC electricity rates ($0.20/kWh), and secure parking across Siem Reap communes.</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ __('messages.featured_title') }}</h2>
+            <p class="text-slate-500 text-sm mt-1">{{ __('messages.featured_subtitle') }}</p>
         </div>
         <a href="{{ route('properties.index') }}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700 group">
-            View All Siem Reap Rooms
+            {{ __('messages.featured_view_all') }}
             <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
         </a>
     </div>
@@ -190,9 +190,9 @@
 <section class="py-16 bg-slate-100/70 border-y border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
-            <span class="text-emerald-600 text-xs font-bold uppercase tracking-wider">Siem Reap Neighborhoods</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Explore Rooms by Commune</h2>
-            <p class="text-slate-500 text-sm mt-1">Quiet leafy villages, digital nomad hubs, and lively riverfront zones in Krong Siem Reap.</p>
+            <span class="text-emerald-600 text-xs font-bold uppercase tracking-wider">{{ __('messages.areas_kicker') }}</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">{{ __('messages.areas_title') }}</h2>
+            <p class="text-slate-500 text-sm mt-1">{{ __('messages.areas_subtitle') }}</p>
         </div>
 
         <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
@@ -203,7 +203,7 @@
                     <div class="absolute bottom-4 left-4 right-4 text-white">
                         <div class="text-xs text-emerald-400 font-semibold">{{ $district['khmer'] }}</div>
                         <div class="font-extrabold text-base leading-tight">{{ $district['name'] }}</div>
-                        <div class="text-[11px] text-slate-300 mt-0.5">{{ $district['count'] }} listings</div>
+                        <div class="text-[11px] text-slate-300 mt-0.5">{{ $district['count'] }} {{ __('messages.listings_count') }}</div>
                     </div>
                 </a>
             @endforeach
@@ -216,13 +216,13 @@
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
         <div>
             <span class="text-emerald-600 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <i data-lucide="cpu" class="w-4 h-4"></i> Designed for Siem Reap Life
+                <i data-lucide="cpu" class="w-4 h-4"></i> {{ __('messages.why_kicker') }}
             </span>
             <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">
-                Living in the City of Angkor Made Simple
+                {{ __('messages.why_title') }}
             </h2>
             <p class="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
-                Whether you're moving to Siem Reap for remote work, teaching, or hospitality management, Khmer Home AI connects you directly to verified hosts without tourist markups.
+                {{ __('messages.why_desc') }}
             </p>
 
             <div class="mt-8 space-y-5">
@@ -231,8 +231,8 @@
                         <i data-lucide="wifi" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-slate-900 text-sm">Verified Remote Work Wi-Fi</h4>
-                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">High-speed fiber optic internet tested in our listings for smooth Zoom calls and remote engineering.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">{{ __('messages.why_wifi_title') }}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">{{ __('messages.why_wifi_desc') }}</p>
                     </div>
                 </div>
 
@@ -241,8 +241,8 @@
                         <i data-lucide="zap" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-slate-900 text-sm">Official EDC Electricity Rates</h4>
-                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">All listings disclose electricity rates ($0.20-$0.22/kWh). No hidden surcharges.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">{{ __('messages.why_edc_title') }}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">{{ __('messages.why_edc_desc') }}</p>
                     </div>
                 </div>
 
@@ -251,8 +251,8 @@
                         <i data-lucide="waves" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-slate-900 text-sm">Tropical Gardens & Swimming Pools</h4>
-                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">Filter specifically for pet-friendly properties, private balconies, and garden pools.</p>
+                        <h4 class="font-bold text-slate-900 text-sm">{{ __('messages.why_garden_title') }}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">{{ __('messages.why_garden_desc') }}</p>
                     </div>
                 </div>
             </div>
@@ -260,7 +260,7 @@
             <div class="mt-8">
                 <a href="{{ route('ai.assistant') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-semibold transition">
                     <i data-lucide="message-square" class="w-4 h-4 text-emerald-400"></i>
-                    Ask the Siem Reap AI Concierge
+                    {{ __('messages.why_cta') }}
                 </a>
             </div>
         </div>
@@ -319,25 +319,25 @@
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
     <div class="rounded-3xl bg-gradient-to-r from-emerald-700 via-teal-800 to-slate-900 p-8 sm:p-12 text-white relative overflow-hidden shadow-2xl">
         <div class="max-w-2xl relative z-10">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 text-emerald-200 mb-3">For Landlords in Siem Reap</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Have a Room, Studio, or Villa in Siem Reap to Rent?</h2>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/20 text-emerald-200 mb-3">{{ __('messages.cta_kicker') }}</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">{{ __('messages.cta_title') }}</h2>
             <p class="mt-3 text-slate-200 text-sm sm:text-base leading-relaxed">
-                List your property on Khmer Home AI. Use our AI description assistant to attract quality long-term tenants, digital nomads, and expats.
+                {{ __('messages.cta_desc') }}
             </p>
             <div class="mt-6 flex flex-wrap gap-4">
                 @auth
                     @if(auth()->user()->isLandlord())
                         <a href="{{ route('landlord.properties.create') }}" class="px-6 py-3 bg-white text-emerald-800 hover:bg-slate-100 font-bold text-sm rounded-xl transition shadow-lg">
-                            + List a Property in Siem Reap
+                            {{ __('messages.cta_btn_list') }}
                         </a>
                     @else
                         <a href="{{ route('properties.index') }}" class="px-6 py-3 bg-white text-emerald-800 hover:bg-slate-100 font-bold text-sm rounded-xl transition shadow-lg">
-                            Browse Siem Reap Rooms
+                            {{ __('messages.cta_btn_browse') }}
                         </a>
                     @endif
                 @else
                     <a href="{{ route('register') }}" class="px-6 py-3 bg-white text-emerald-800 hover:bg-slate-100 font-bold text-sm rounded-xl transition shadow-lg">
-                        Register as Siem Reap Landlord
+                        {{ __('messages.cta_btn_register') }}
                     </a>
                 @endauth
             </div>

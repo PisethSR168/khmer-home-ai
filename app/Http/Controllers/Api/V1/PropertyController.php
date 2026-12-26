@@ -199,6 +199,21 @@ class PropertyController extends BaseApiController
         );
     }
 
+    public function myProperties(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        if (!$user->isLandlord() && !$user->isAdmin()) {
+            return $this->sendError('Unauthorized. Only landlords or admins can access this list.', [], 403);
+        }
+
+        $query = Property::with(['images', 'amenities', 'landlord.landlordProfile'])->latest();
+        if (!$user->isAdmin()) {
+            $query->where('landlord_id', $user->id);
+        }
+
+        return $this->sendResponse($query->get());
+    }
+
     public function update(Request $request, int $id): JsonResponse
     {
         $user = $request->user();
@@ -212,7 +227,21 @@ class PropertyController extends BaseApiController
             return $this->sendError('Unauthorized action', [], 403);
         }
 
-        $property->update($request->except(['landlord_id', 'slug', 'amenities']));
+        // Enforce once-per-month edit limit for landlords (admins bypass)
+        if (!$user->isAdmin() && !$property->canLandlordEdit()) {
+            $nextDate = $property->nextEditAvailableAt()->toDateString();
+            return $this->sendError(
+                "This property can only be edited once per month. Next edit available on {$nextDate}.",
+                ['next_edit_at' => $nextDate],
+                429
+            );
+        }
+
+        $data = $request->except(['landlord_id', 'slug', 'amenities', 'is_featured', 'last_edited_at']);
+        if (!$user->isAdmin()) {
+            $data['last_edited_at'] = now();
+        }
+        $property->update($data);
 
         if ($request->has('amenities')) {
             $amenityIds = Amenity::whereIn('id', $request->amenities)

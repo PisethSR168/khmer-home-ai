@@ -94,8 +94,17 @@
                                 <td class="px-6 py-4">
                                     <span class="font-bold text-emerald-600">{{ $prop->ai_completeness_score }}%</span>
                                 </td>
-                                <td class="px-6 py-4 text-right space-x-2">
+                                <td class="px-6 py-4 text-right space-x-2 whitespace-nowrap">
                                     <a href="{{ route('properties.show', $prop->slug) }}" class="text-slate-600 hover:text-emerald-600 font-semibold">View</a>
+                                    @if($prop->canLandlordEdit() || auth()->user()->isAdmin())
+                                        <a href="{{ route('landlord.properties.edit', $prop->id) }}" class="inline-block px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 font-semibold">
+                                            Edit
+                                        </a>
+                                    @else
+                                        <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-400 font-medium" title="Can edit once per month">
+                                            Locked ({{ $prop->nextEditAvailableAt()?->format('M d') }})
+                                        </span>
+                                    @endif
                                     <form action="{{ route('landlord.properties.delete', $prop->id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to delete this listing?')">
                                         @csrf
                                         @method('DELETE')

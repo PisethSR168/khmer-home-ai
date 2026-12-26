@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../constants/app_strings.dart';
 import '../../constants/theme_constants.dart';
+import '../../providers/locale_provider.dart';
 import '../../providers/property_provider.dart';
+import '../../widgets/flag_icon.dart';
 import '../../widgets/property_card.dart';
 
 class ExploreScreen extends StatefulWidget {
@@ -29,9 +32,42 @@ class _ExploreScreenState extends State<ExploreScreen> {
   @override
   Widget build(BuildContext context) {
     final propertyProvider = Provider.of<PropertyProvider>(context);
+    final localeProvider = Provider.of<LocaleProvider>(context);
+    final locale = localeProvider.locale;
 
     return Scaffold(
       appBar: AppBar(
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () => localeProvider.toggleLocale(),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: AppColors.primaryLight,
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FlagIcon(locale: locale, width: 18, height: 12),
+                    const SizedBox(width: 6),
+                    Text(
+                      locale == 'km' ? 'ខ្មែរ' : 'EN',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primaryDark,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
         title: Row(
           children: [
             Image.asset(
@@ -96,11 +132,10 @@ class _ExploreScreenState extends State<ExploreScreen> {
                       onSubmitted: (val) {
                         propertyProvider.fetchProperties(search: val.trim());
                       },
-                      decoration: const InputDecoration(
-                        hintText:
-                            'Search: e.g. Budget room in Wat Bo under \$50...',
-                        hintStyle:
-                            TextStyle(color: AppColors.textMuted, fontSize: 13),
+                      decoration: InputDecoration(
+                        hintText: AppStrings.t(locale, 'search_hint'),
+                        hintStyle: const TextStyle(
+                            color: AppColors.textMuted, fontSize: 13),
                         border: InputBorder.none,
                       ),
                     ),
@@ -166,7 +201,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${propertyProvider.properties.length} Available Rooms',
+                  '${propertyProvider.properties.length} ${AppStrings.t(locale, 'available_rooms')}',
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
@@ -177,8 +212,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   onPressed: () => _showFilterSheet(context, propertyProvider),
                   icon: const Icon(Icons.tune,
                       size: 16, color: AppColors.primary),
-                  label: const Text('Filters',
-                      style: TextStyle(color: AppColors.primary, fontSize: 12)),
+                  label: Text(AppStrings.t(locale, 'filters'),
+                      style: const TextStyle(color: AppColors.primary, fontSize: 12)),
                 ),
               ],
             ),

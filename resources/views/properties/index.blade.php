@@ -4,8 +4,8 @@
 
 <div class="bg-slate-100/60 border-b border-slate-200 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 class="text-3xl font-extrabold text-slate-900">Explore Available Rentals in Siem Reap</h1>
-        <p class="text-slate-500 text-sm mt-1">Browse verified rooms, garden studios, and Khmer villas in Sala Kamreuk, Wat Bo, Svay Dangkum, and Slor Kram.</p>
+        <h1 class="text-3xl font-extrabold text-slate-900">{{ __('messages.prop_title') }}</h1>
+        <p class="text-slate-500 text-sm mt-1">{{ __('messages.prop_subtitle') }}</p>
     </div>
 </div>
 
@@ -15,33 +15,33 @@
         <!-- Mobile Filter Button -->
         <div class="lg:hidden flex items-center justify-between mb-4">
             <button @click="mobileFiltersOpen = !mobileFiltersOpen" class="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 shadow-sm">
-                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-600"></i> Filter Properties
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-600"></i> {{ __('messages.filter_btn') }}
             </button>
-            <span class="text-xs text-slate-500 font-medium">{{ $properties->total() }} properties found</span>
+            <span class="text-xs text-slate-500 font-medium">{{ $properties->total() }} {{ __('messages.properties_found') }}</span>
         </div>
 
         <!-- Sidebar Filters -->
         <aside :class="mobileFiltersOpen ? 'block' : 'hidden lg:block'" class="w-full lg:w-72 shrink-0 space-y-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                    <i data-lucide="filter" class="w-4 h-4 text-emerald-600"></i> Filters
+                    <i data-lucide="filter" class="w-4 h-4 text-emerald-600"></i> {{ __('messages.filters_title') }}
                 </h3>
-                <a href="{{ route('properties.index') }}" class="text-xs text-slate-400 hover:text-emerald-600">Reset All</a>
+                <a href="{{ route('properties.index') }}" class="text-xs text-slate-400 hover:text-emerald-600">{{ __('messages.filter_reset') }}</a>
             </div>
 
             <form action="{{ route('properties.index') }}" method="GET" class="space-y-5 text-sm">
                 <!-- Search Keyword -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Keyword</label>
-                    <input type="text" name="search" value="{{ request('search') }}" placeholder="Street, landmark, Wat Bo..."
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ __('messages.filter_keyword') }}</label>
+                    <input type="text" name="search" value="{{ request('search') }}" placeholder="{{ __('messages.filter_keyword_placeholder') }}"
                            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 </div>
 
                 <!-- Siem Reap Communes Dropdown -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Siem Reap Commune</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ __('messages.filter_commune') }}</label>
                     <select name="district" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="">All Siem Reap Areas</option>
+                        <option value="">{{ __('messages.filter_all_areas') }}</option>
                         <option value="Sala Kamreuk" {{ request('district') == 'Sala Kamreuk' ? 'selected' : '' }}>Sala Kamreuk (Artisan Hub)</option>
                         <option value="Wat Bo" {{ request('district') == 'Wat Bo' ? 'selected' : '' }}>Wat Bo (Cafes & River)</option>
                         <option value="Svay Dangkum" {{ request('district') == 'Svay Dangkum' ? 'selected' : '' }}>Svay Dangkum (Pub St)</option>
@@ -53,9 +53,9 @@
 
                 <!-- Property Type -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Property Type</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ __('messages.filter_type') }}</label>
                     <select name="property_type" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="">All Types</option>
+                        <option value="">{{ __('messages.filter_all_types') }}</option>
                         <option value="studio" {{ request('property_type') == 'studio' ? 'selected' : '' }}>Garden Studio</option>
                         <option value="room" {{ request('property_type') == 'room' ? 'selected' : '' }}>Private Room</option>
                         <option value="apartment" {{ request('property_type') == 'apartment' ? 'selected' : '' }}>Apartment</option>
@@ -65,7 +65,7 @@
 
                 <!-- Price Range -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Price Range ($/mo)</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ __('messages.filter_price_range') }}</label>
                     <div class="grid grid-cols-2 gap-2">
                         <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="Min $30" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
                         <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max $100" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
@@ -79,7 +79,7 @@
 
                 <!-- Bedrooms -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Bedrooms</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ __('messages.filter_bedrooms') }}</label>
                     <div class="grid grid-cols-4 gap-1.5 text-center">
                         @foreach([1, 2, 3, 4] as $bed)
                             <label class="cursor-pointer">
@@ -94,7 +94,7 @@
 
                 <!-- Amenities Checklist -->
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Amenities</label>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">{{ __('messages.filter_amenities') }}</label>
                     <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
                         @foreach($amenities as $amenity)
                             <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
@@ -111,11 +111,11 @@
                 <div class="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-700">
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" name="wifi_included" value="1" {{ request('wifi_included') ? 'checked' : '' }} class="rounded text-emerald-600">
-                        <span>Free Wi-Fi Included</span>
+                        <span>{{ __('messages.filter_wifi') }}</span>
                     </label>
                     <label class="flex items-center gap-2 cursor-pointer">
                         <input type="checkbox" name="pet_friendly" value="1" {{ request('pet_friendly') ? 'checked' : '' }} class="rounded text-emerald-600">
-                        <span>Pet Friendly</span>
+                        <span>{{ __('messages.filter_pet') }}</span>
                     </label>
                 </div>
 

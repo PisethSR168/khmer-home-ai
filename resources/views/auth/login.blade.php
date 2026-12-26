@@ -6,8 +6,8 @@
     <div class="max-w-md w-full space-y-8 bg-white p-8 sm:p-10 rounded-3xl border border-slate-200 shadow-xl">
         <div class="text-center">
             <img src="{{ asset('images/logo.png') }}" alt="Khmer Home AI Logo" class="h-20 w-auto mx-auto object-contain">
-            <h2 class="mt-4 text-2xl font-extrabold text-slate-900">Welcome Back</h2>
-            <p class="mt-1 text-xs text-slate-500">Sign in to your Khmer Home AI account • Room SR</p>
+            <h2 class="mt-4 text-2xl font-extrabold text-slate-900">{{ __('messages.login_title') }}</h2>
+            <p class="mt-1 text-xs text-slate-500">{{ __('messages.login_subtitle') }}</p>
         </div>
 
         @if($errors->any())
@@ -20,13 +20,13 @@
             @csrf
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Email Address</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('messages.email_label') }}</label>
                 <input type="email" name="email" value="{{ old('email') }}" required autofocus
                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">{{ __('messages.password_label') }}</label>
                 <input type="password" name="password" required
                        class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
             </div>
@@ -34,12 +34,12 @@
             <div class="flex items-center justify-between text-xs">
                 <label class="flex items-center gap-2 cursor-pointer text-slate-600">
                     <input type="checkbox" name="remember" class="rounded text-emerald-600">
-                    <span>Remember me</span>
+                    <span>{{ __('messages.remember_me') }}</span>
                 </label>
             </div>
 
             <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition">
-                Sign In
+                {{ __('messages.sign_in_btn') }}
             </button>
         </form>
 

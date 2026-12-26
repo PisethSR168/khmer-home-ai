@@ -32,6 +32,8 @@ class PropertyModel {
   final List<PropertyImageModel> images;
   final List<AmenityModel> amenities;
   final UserModel? landlord;
+  final bool canEdit;
+  final String? nextEditAt;
   bool isFavorited;
 
   PropertyModel({
@@ -65,6 +67,8 @@ class PropertyModel {
     required this.images,
     required this.amenities,
     this.landlord,
+    this.canEdit = true,
+    this.nextEditAt,
     this.isFavorited = false,
   });
 
@@ -125,6 +129,8 @@ class PropertyModel {
       images: parsedImages,
       amenities: parsedAmenities,
       landlord: json['landlord'] != null ? UserModel.fromJson(json['landlord']) : null,
+      canEdit: json['can_edit'] == null ? true : (json['can_edit'] == true || json['can_edit'] == 1),
+      nextEditAt: json['next_edit_at']?.toString(),
       isFavorited: json['is_favorited'] == true,
     );
   }

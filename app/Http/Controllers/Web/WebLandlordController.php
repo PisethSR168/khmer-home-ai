@@ -160,6 +160,92 @@ class WebLandlordController extends Controller
         return back()->with('success', "Viewing request marked as {$request->status}.");
     }
 
+    public function editProperty(int $id)
+    {
+        $user = auth()->user();
+        $property = Property::with(['amenities', 'images'])->findOrFail($id);
+
+        if ($property->landlord_id !== $user->id && !$user->isAdmin()) {
+            return redirect()->route('landlord.dashboard')
+                ->with('error', 'You do not have permission to edit this property.');
+        }
+
+        if (!$user->isAdmin() && !$property->canLandlordEdit()) {
+            $nextDate = $property->nextEditAvailableAt()->format('M d, Y');
+            return redirect()->route('landlord.dashboard')
+                ->with('error', "This property can only be edited once per month. Next edit available on {$nextDate}. (អាចកែប្រែបានតែមួយខែម្តង — អាចកែប្រែម្តងទៀតថ្ងៃ {$nextDate})");
+        }
+
+        $amenities = Amenity::all();
+        $districts = [
+            'Sala Kamreuk',
+            'Wat Bo',
+            'Svay Dangkum',
+            'Slor Kram',
+            'Kork Chak',
+            'Chreav',
+            'Sambour',
+        ];
+
+        return view('landlord.properties.edit', compact('property', 'amenities', 'districts'));
+    }
+
+    public function updateProperty(Request $request, int $id)
+    {
+        $user = auth()->user();
+        $property = Property::findOrFail($id);
+
+        if ($property->landlord_id !== $user->id && !$user->isAdmin()) {
+            return redirect()->route('landlord.dashboard')
+                ->with('error', 'You do not have permission to update this property.');
+        }
+
+        if (!$user->isAdmin() && !$property->canLandlordEdit()) {
+            $nextDate = $property->nextEditAvailableAt()->format('M d, Y');
+            return redirect()->route('landlord.dashboard')
+                ->with('error', "This property can only be edited once per month. Next edit available on {$nextDate}.");
+        }
+
+        $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'required|string',
+            'property_type' => 'required|string',
+            'price_per_month' => 'required|numeric|min:1',
+            'deposit_amount' => 'nullable|numeric|min:0',
+            'bedrooms' => 'required|integer|min:1',
+            'bathrooms' => 'required|integer|min:1',
+            'size_sqm' => 'nullable|numeric|min:1',
+            'city' => 'required|string',
+            'khan_district' => 'required|string',
+            'street_address' => 'required|string',
+            'electricity_cost_per_kwh' => 'nullable|numeric',
+            'water_cost_per_m3' => 'nullable|numeric',
+            'furnished_status' => 'required|string',
+            'status' => 'required|in:available,rented,hidden',
+            'amenities' => 'nullable|array',
+        ]);
+
+        $completeness = $this->aiService->checkListingCompleteness($request->all());
+
+        $data = $request->except(['amenities', '_token', '_method']);
+        $data['wifi_included'] = $request->boolean('wifi_included');
+        $data['parking_available'] = $request->boolean('parking_available');
+        $data['pet_friendly'] = $request->boolean('pet_friendly');
+        $data['ai_completeness_score'] = $completeness['completeness_score'];
+        if (!$user->isAdmin()) {
+            $data['last_edited_at'] = now();
+        }
+
+        $property->update($data);
+
+        if ($request->has('amenities')) {
+            $property->amenities()->sync($request->amenities);
+        }
+
+        return redirect()->route('landlord.dashboard')
+            ->with('success', 'Property updated successfully! (Next edit allowed in 1 month / អាចកែប្រែម្តងទៀតក្នុងរយៈពេល ១ ខែ)');
+    }
+
     public function deleteProperty(int $id)
     {
         $property = Property::where('id', $id)

@@ -106,7 +106,9 @@
                                 <td class="px-6 py-4 text-right">
                                     <form action="{{ route('admin.properties.featured', $prop->id) }}" method="POST" class="inline">
                                         @csrf
-                                        <button type="submit" class="text-xs font-semibold text-emerald-600 hover:underline">
+                                        <input type="hidden" name="is_featured" value="{{ $prop->is_featured ? 0 : 1 }}">
+                                        <button type="submit"
+                                                class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ $prop->is_featured ? 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200' : 'bg-amber-500 text-white hover:bg-amber-600 shadow-xs' }}">
                                             {{ $prop->is_featured ? 'Unfeature' : 'Make Featured' }}
                                         </button>
                                     </form>
@@ -116,6 +118,11 @@
                     </tbody>
                 </table>
             </div>
+            @if($properties->hasPages())
+                <div class="px-6 py-4 border-t border-slate-100">
+                    {{ $properties->links() }}
+                </div>
+            @endif
         </div>
 
         <!-- Users Table -->
@@ -152,10 +159,12 @@
                                     </span>
                                 </td>
                                 <td class="px-6 py-4 text-right">
-                                    @if(!$u->isAdmin())
+                                    @if(!$u->isAdmin() && $u->id !== auth()->id())
                                         <form action="{{ route('admin.users.toggle', $u->id) }}" method="POST" class="inline">
                                             @csrf
-                                            <button type="submit" class="text-xs font-semibold {{ $u->is_active ? 'text-rose-600' : 'text-emerald-600' }} hover:underline">
+                                            <input type="hidden" name="is_active" value="{{ $u->is_active ? 0 : 1 }}">
+                                            <button type="submit"
+                                                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition {{ $u->is_active ? 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200' : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs' }}">
                                                 {{ $u->is_active ? 'Suspend' : 'Activate' }}
                                             </button>
                                         </form>
@@ -168,6 +177,11 @@
                     </tbody>
                 </table>
             </div>
+            @if($users->hasPages())
+                <div class="px-6 py-4 border-t border-slate-100">
+                    {{ $users->links() }}
+                </div>
+            @endif
         </div>
 
     </div>

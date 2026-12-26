@@ -15,6 +15,14 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+// Language Switcher (EN / KM)
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['en', 'km'], true)) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('lang.switch');
+
 // Public
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/properties', [WebPropertyController::class, 'index'])->name('properties.index');
@@ -40,17 +48,19 @@ Route::middleware('auth')->group(function () {
     Route::post('/viewings/request', [WebRenterController::class, 'requestViewing'])->name('viewings.request');
 
     // Landlord Dashboard & Property Management
-    Route::prefix('landlord')->name('landlord.')->group(function () {
+    Route::middleware('role:landlord,admin')->prefix('landlord')->name('landlord.')->group(function () {
         Route::get('/dashboard', [WebLandlordController::class, 'dashboard'])->name('dashboard');
         Route::get('/properties/create', [WebLandlordController::class, 'createProperty'])->name('properties.create');
         Route::post('/properties', [WebLandlordController::class, 'storeProperty'])->name('properties.store');
+        Route::get('/properties/{id}/edit', [WebLandlordController::class, 'editProperty'])->name('properties.edit');
+        Route::put('/properties/{id}', [WebLandlordController::class, 'updateProperty'])->name('properties.update');
         Route::get('/viewings', [WebLandlordController::class, 'viewings'])->name('viewings');
         Route::put('/viewings/{id}/status', [WebLandlordController::class, 'updateViewingStatus'])->name('viewings.status');
         Route::delete('/properties/{id}', [WebLandlordController::class, 'deleteProperty'])->name('properties.delete');
     });
 
     // Admin Dashboard
-    Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/dashboard', [WebAdminController::class, 'dashboard'])->name('dashboard');
         Route::post('/users/{id}/toggle', [WebAdminController::class, 'toggleUser'])->name('users.toggle');
         Route::post('/properties/{id}/featured', [WebAdminController::class, 'toggleFeatured'])->name('properties.featured');

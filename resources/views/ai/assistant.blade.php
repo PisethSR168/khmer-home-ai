@@ -8,11 +8,11 @@
     <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
             <i data-lucide="bot" class="w-4 h-4 text-emerald-600"></i>
-            24/7 AI Concierge
+            {{ __('messages.ai_badge') }}
         </span>
-        <h1 class="text-3xl font-extrabold text-slate-900 mt-2">Room SR AI Rental Assistant</h1>
+        <h1 class="text-3xl font-extrabold text-slate-900 mt-2">{{ __('messages.ai_title') }}</h1>
         <p class="text-slate-500 text-sm mt-1">
-            Ask any question about rental rooms ($30 to $100/mo), EDC electricity rates ($0.20/kWh), Siem Reap communes, or let AI recommend verified rooms.
+            {{ __('messages.ai_subtitle') }}
         </p>
     </div>
 
@@ -26,16 +26,16 @@
                     <i data-lucide="sparkles" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-sm">Room SR AI Advisor (ក្រុងសៀមរាប)</h3>
+                    <h3 class="font-bold text-sm">{{ __('messages.ai_advisor') }}</h3>
                     <div class="text-[11px] text-emerald-400 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Connected to Live Database ($30 - $100/mo Rooms)
+                        {{ __('messages.ai_status') }}
                     </div>
                 </div>
             </div>
 
             <button @click="clearChat()" class="text-xs text-slate-400 hover:text-white transition flex items-center gap-1">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> {{ __('messages.ai_clear') }}
             </button>
         </div>
 
@@ -100,7 +100,7 @@
 
         <!-- Pre-suggested Prompts -->
         <div class="px-6 py-2 bg-slate-100/70 border-t border-slate-200 flex items-center gap-2 overflow-x-auto text-xs text-slate-600">
-            <span class="font-bold text-slate-400 shrink-0">Suggestions:</span>
+            <span class="font-bold text-slate-400 shrink-0">{{ __('messages.ai_suggestions') }}</span>
             <button @click="sendPrompt('Show affordable rooms $30 to $50 in Wat Bo and Chreav')" class="px-3 py-1 bg-white hover:bg-emerald-50 hover:text-emerald-700 border border-slate-200 rounded-full shrink-0 transition">
                 💰 Rooms $30 - $50
             </button>
@@ -118,11 +118,11 @@
         <!-- Chat Input Form -->
         <div class="p-4 bg-white border-t border-slate-200">
             <form @submit.prevent="sendMessage()" class="flex items-center gap-2">
-                <input type="text" x-model="userInput" :disabled="loading" placeholder="Ask about $30-$100 rooms, Wat Bo, Sala Kamreuk, EDC electricity..."
+                <input type="text" x-model="userInput" :disabled="loading" placeholder="{{ __('messages.ai_placeholder') }}"
                        class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition">
                 <button type="submit" :disabled="loading || !userInput.trim()"
                         class="px-5 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-2xl shadow-md transition flex items-center gap-1.5">
-                    <span>Send</span>
+                    <span>{{ __('messages.ai_send') }}</span>
                     <i data-lucide="send" class="w-4 h-4"></i>
                 </button>
             </form>

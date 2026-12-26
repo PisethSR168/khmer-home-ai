@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../constants/app_strings.dart';
 import '../../constants/theme_constants.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/locale_provider.dart';
+import '../../widgets/flag_icon.dart';
+import '../admin/admin_dashboard_screen.dart';
 import '../auth/login_screen.dart';
+import '../landlord/landlord_dashboard_screen.dart';
 import '../viewing/my_viewings_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -11,11 +16,13 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = Provider.of<AuthProvider>(context);
+    final localeProvider = Provider.of<LocaleProvider>(context);
+    final locale = localeProvider.locale;
     final user = auth.user;
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Profile'),
+        title: Text(AppStrings.t(locale, 'my_profile')),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -142,10 +149,42 @@ class ProfileScreen extends StatelessWidget {
             ),
             child: Column(
               children: [
+                // Role-based Permission Control: Landlord Dashboard
+                if (auth.isAuthenticated && user != null && (user.isLandlord || user.isAdmin)) ...[
+                  _buildMenuItem(
+                    icon: Icons.home_work_outlined,
+                    title: AppStrings.t(locale, 'landlord_dashboard'),
+                    subtitle: AppStrings.t(locale, 'landlord_dashboard_sub'),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LandlordDashboardScreen()),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1, indent: 56, color: AppColors.border),
+                ],
+
+                // Role-based Permission Control: Admin Dashboard
+                if (auth.isAuthenticated && user != null && user.isAdmin) ...[
+                  _buildMenuItem(
+                    icon: Icons.admin_panel_settings_outlined,
+                    title: AppStrings.t(locale, 'admin_dashboard'),
+                    subtitle: AppStrings.t(locale, 'admin_dashboard_sub'),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const AdminDashboardScreen()),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1, indent: 56, color: AppColors.border),
+                ],
+
                 _buildMenuItem(
                   icon: Icons.calendar_today_outlined,
-                  title: 'My Room Viewing Appointments',
-                  subtitle: 'Track your booking confirmations',
+                  title: AppStrings.t(locale, 'my_viewings'),
+                  subtitle: AppStrings.t(locale, 'my_viewings_sub'),
                   onTap: () {
                     if (auth.isAuthenticated) {
                       Navigator.push(
@@ -163,22 +202,36 @@ class ProfileScreen extends StatelessWidget {
                 const Divider(height: 1, indent: 56, color: AppColors.border),
                 _buildMenuItem(
                   icon: Icons.electric_bolt_outlined,
-                  title: 'EDC Electricity Rates in Cambodia',
-                  subtitle: 'Official ~720 KHR / \$0.18 per kWh guidance',
+                  title: AppStrings.t(locale, 'edc_rates'),
+                  subtitle: AppStrings.t(locale, 'edc_rates_sub'),
                   onTap: () {},
                 ),
                 const Divider(height: 1, indent: 56, color: AppColors.border),
-                _buildMenuItem(
-                  icon: Icons.language,
-                  title: 'Language',
-                  subtitle: 'English / ភាសាខ្មែរ',
-                  onTap: () {},
+                ListTile(
+                  leading: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: FlagIcon(locale: locale, width: 22, height: 15),
+                  ),
+                  title: Text(
+                    '${AppStrings.t(locale, 'language')}: ${locale == 'km' ? 'ភាសាខ្មែរ' : 'English'}',
+                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                  ),
+                  subtitle: Text(
+                    AppStrings.t(locale, 'language_sub'),
+                    style: const TextStyle(color: AppColors.textMuted, fontSize: 11),
+                  ),
+                  trailing: const Icon(Icons.swap_horiz, size: 18, color: AppColors.primary),
+                  onTap: () => localeProvider.toggleLocale(),
                 ),
                 const Divider(height: 1, indent: 56, color: AppColors.border),
                 _buildMenuItem(
                   icon: Icons.help_outline,
-                  title: 'Help & Tenant Support',
-                  subtitle: 'Telegram support for renters and landlords',
+                  title: AppStrings.t(locale, 'support'),
+                  subtitle: AppStrings.t(locale, 'support_sub'),
                   onTap: () {},
                 ),
               ],
@@ -192,7 +245,7 @@ class ProfileScreen extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () => auth.logout(),
                 icon: const Icon(Icons.logout, color: AppColors.accentRose, size: 18),
-                label: const Text('Sign Out', style: TextStyle(color: AppColors.accentRose)),
+                label: Text(AppStrings.t(locale, 'sign_out'), style: const TextStyle(color: AppColors.accentRose)),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: AppColors.accentRose),
                   padding: const EdgeInsets.symmetric(vertical: 12),

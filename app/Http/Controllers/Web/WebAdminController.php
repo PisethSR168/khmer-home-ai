@@ -27,30 +27,51 @@ class WebAdminController extends Controller
             'avg_price' => round(Property::available()->avg('price_per_month') ?? 0, 2),
         ];
 
-        $properties = Property::with(['landlord', 'images'])->latest()->paginate(10);
-        $users = User::latest()->paginate(10);
+        $properties = Property::with(['landlord', 'images'])->latest()->paginate(15, ['*'], 'properties_page');
+        $users = User::latest()->paginate(15, ['*'], 'users_page');
         $pendingLandlords = LandlordProfile::where('verification_status', 'pending')->with('user')->get();
         $aiLogs = AiAnalysisLog::latest()->take(10)->get();
 
         return view('admin.dashboard', compact('stats', 'properties', 'users', 'pendingLandlords', 'aiLogs'));
     }
 
-    public function toggleUser(int $id)
+    public function toggleUser(Request $request, int $id)
     {
         $user = User::findOrFail($id);
-        $user->is_active = !$user->is_active;
+
+        if ($user->isAdmin() || $user->id === auth()->id()) {
+            return back()->with('error', 'Admin accounts cannot be suspended.');
+        }
+
+        if ($request->has('is_active')) {
+            $user->is_active = $request->boolean('is_active');
+        } else {
+            $user->is_active = !$user->is_active;
+        }
         $user->save();
 
-        return back()->with('success', 'User status updated to ' . ($user->is_active ? 'Active' : 'Suspended'));
+        // Revoke Sanctum tokens if suspended
+        if (!$user->is_active) {
+            $user->tokens()->delete();
+        }
+
+        $statusLabel = $user->is_active ? 'Active' : 'Suspended';
+        return back()->with('success', "User '{$user->name}' status updated to {$statusLabel}.");
     }
 
-    public function toggleFeatured(int $id)
+    public function toggleFeatured(Request $request, int $id)
     {
         $property = Property::findOrFail($id);
-        $property->is_featured = !$property->is_featured;
+
+        if ($request->has('is_featured')) {
+            $property->is_featured = $request->boolean('is_featured');
+        } else {
+            $property->is_featured = !$property->is_featured;
+        }
         $property->save();
 
-        return back()->with('success', 'Property featured status updated.');
+        $label = $property->is_featured ? 'Featured' : 'Standard (Unfeatured)';
+        return back()->with('success', "Property '{$property->title}' marked as {$label}.");
     }
 
     public function verifyLandlord(Request $request, int $id)

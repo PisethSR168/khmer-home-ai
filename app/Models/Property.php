@@ -39,6 +39,7 @@ class Property extends Model
         'views_count',
         'ai_completeness_score',
         'ai_summary',
+        'last_edited_at',
     ];
 
     protected $casts = [
@@ -55,9 +56,10 @@ class Property extends Model
         'is_featured' => 'boolean',
         'views_count' => 'integer',
         'ai_completeness_score' => 'integer',
+        'last_edited_at' => 'datetime',
     ];
 
-    protected $appends = ['primary_image_url'];
+    protected $appends = ['primary_image_url', 'can_edit', 'next_edit_at'];
 
     protected static function boot()
     {
@@ -144,5 +146,32 @@ class Property extends Model
     {
         if (!$user) return false;
         return $this->favorites()->where('user_id', $user->id)->exists();
+    }
+
+    public function canLandlordEdit(): bool
+    {
+        if (!$this->last_edited_at) {
+            return true;
+        }
+        return $this->last_edited_at->copy()->addMonth()->isPast();
+    }
+
+    public function nextEditAvailableAt()
+    {
+        if (!$this->last_edited_at) {
+            return null;
+        }
+        $next = $this->last_edited_at->copy()->addMonth();
+        return $next->isFuture() ? $next : null;
+    }
+
+    public function getCanEditAttribute(): bool
+    {
+        return $this->canLandlordEdit();
+    }
+
+    public function getNextEditAtAttribute(): ?string
+    {
+        return $this->nextEditAvailableAt()?->toDateString();
     }
 }

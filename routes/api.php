@@ -47,6 +47,7 @@ Route::prefix('v1')->group(function () {
         });
 
         // Property Management (Landlord / Admin)
+        Route::get('my-properties', [PropertyController::class, 'myProperties']);
         Route::post('properties', [PropertyController::class, 'store']);
         Route::put('properties/{id}', [PropertyController::class, 'update']);
         Route::delete('properties/{id}', [PropertyController::class, 'destroy']);
@@ -79,9 +80,10 @@ Route::prefix('v1')->group(function () {
         });
 
         // Admin Management
-        Route::prefix('admin')->group(function () {
+        Route::middleware('role:admin')->prefix('admin')->group(function () {
             Route::get('dashboard', [AdminController::class, 'dashboard']);
             Route::get('users', [AdminController::class, 'users']);
+            Route::get('properties', [AdminController::class, 'properties']);
             Route::put('users/{id}/toggle-status', [AdminController::class, 'toggleUserStatus']);
             Route::put('properties/{id}/status', [AdminController::class, 'updatePropertyStatus']);
         });

@@ -56,14 +56,33 @@ class AdminController extends BaseApiController
         return $this->sendResponse($users);
     }
 
-    public function toggleUserStatus(int $id): JsonResponse
+    public function properties(Request $request): JsonResponse
+    {
+        $properties = Property::with(['landlord', 'images'])->latest()->paginate(50);
+        return $this->sendResponse($properties);
+    }
+
+    public function toggleUserStatus(Request $request, int $id): JsonResponse
     {
         $user = User::findOrFail($id);
-        $user->is_active = !$user->is_active;
+
+        if ($user->isAdmin() || $user->id === $request->user()->id) {
+            return $this->sendError('Admin accounts cannot be suspended.', [], 403);
+        }
+
+        if ($request->has('is_active')) {
+            $user->is_active = $request->boolean('is_active');
+        } else {
+            $user->is_active = !$user->is_active;
+        }
         $user->save();
 
+        if (!$user->is_active) {
+            $user->tokens()->delete();
+        }
+
         return $this->sendResponse(
-            $user,
+            $user->fresh(),
             $user->is_active ? 'User activated successfully' : 'User suspended successfully'
         );
     }
@@ -78,10 +97,12 @@ class AdminController extends BaseApiController
 
         if ($request->has('is_featured')) {
             $property->is_featured = $request->boolean('is_featured');
+        } else if (!$request->has('status')) {
+            $property->is_featured = !$property->is_featured;
         }
 
         $property->save();
 
-        return $this->sendResponse($property, 'Property status updated');
+        return $this->sendResponse($property->fresh(['landlord', 'images']), 'Property status updated');
     }
 }

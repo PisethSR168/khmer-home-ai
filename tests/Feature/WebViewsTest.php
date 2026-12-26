@@ -64,13 +64,13 @@ class WebViewsTest extends TestCase
         $response = $this->get('/properties/' . $prop->slug);
         $response->assertStatus(200)
             ->assertSee('Comfortable Room in Sala Kamreuk')
-            ->assertSee('Request Viewing');
+            ->assertSee('ណាត់មើលបន្ទប់');
     }
 
     public function test_ai_assistant_page_loads(): void
     {
         $response = $this->get('/ai/assistant');
         $response->assertStatus(200)
-            ->assertSee('Room SR AI Rental Assistant');
+            ->assertSee('ជំនួយការជួលបន្ទប់ AI Room SR');
     }
 }

@@ -18,9 +18,18 @@ class ApiConstants {
 
   // Property endpoints
   static const String properties = '$baseUrl/properties';
+  static const String myProperties = '$baseUrl/my-properties';
+  static String updateProperty(int id) => '$baseUrl/properties/$id';
   static const String amenities = '$baseUrl/amenities';
   static const String favorites = '$baseUrl/favorites';
   static String toggleFavorite(int id) => '$baseUrl/favorites/$id/toggle';
+
+  // Admin endpoints (admin role required)
+  static const String adminDashboard = '$baseUrl/admin/dashboard';
+  static const String adminUsers = '$baseUrl/admin/users';
+  static const String adminProperties = '$baseUrl/admin/properties';
+  static String adminToggleUser(int id) => '$baseUrl/admin/users/$id/toggle-status';
+  static String adminUpdateProperty(int id) => '$baseUrl/admin/properties/$id/status';
 
   // Viewing requests
   static const String viewingRequests = '$baseUrl/viewing-requests';

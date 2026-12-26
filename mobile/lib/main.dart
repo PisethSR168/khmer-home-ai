@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'constants/theme_constants.dart';
 import 'providers/ai_chat_provider.dart';
 import 'providers/auth_provider.dart';
+import 'providers/locale_provider.dart';
 import 'providers/property_provider.dart';
 import 'screens/splash_screen.dart';
 import 'services/api_service.dart';
@@ -24,6 +25,7 @@ class KhmerHomeApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => PropertyProvider()),
         ChangeNotifierProvider(create: (_) => AiChatProvider()),
+        ChangeNotifierProvider(create: (_) => LocaleProvider()),
       ],
       child: MaterialApp(
         title: 'Room SR - បន្ទប់ជួល សៀមរាប',

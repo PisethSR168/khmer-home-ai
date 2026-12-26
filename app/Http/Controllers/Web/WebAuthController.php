@@ -30,6 +30,14 @@ class WebAuthController extends Controller
             $request->session()->regenerate();
 
             $user = Auth::user();
+            if (!$user->is_active) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+                return back()->withErrors([
+                    'email' => 'Your account has been suspended. Please contact the administrator.',
+                ])->onlyInput('email');
+            }
             if ($user->isAdmin()) {
                 return redirect()->intended(route('admin.dashboard'));
             }
